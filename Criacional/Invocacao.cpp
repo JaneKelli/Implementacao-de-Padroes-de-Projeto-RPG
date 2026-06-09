@@ -1,38 +1,46 @@
 #include "Invocacao.h"
+#include <iomanip>
 
-//implementacao do comportamento de cada monstro
 void SlimeFloresta::surgir(){
-    std::cout << "[SLIME]: Uma geleia verde inofensiva pula das folhas. (Nivel de Dificuldade: Baixo)" << std::endl;
+    std::cout << "| [INIMIGO] Slime da Floresta                                        |" << std::endl;
+    std::cout << "| [SITUACAO] Uma geleia verde inofensiva salta dos arbustos!         |" << std::endl;
+    std::cout << "| [PERIGO]  Nivel de Dificuldade: Baixo *                            |" << std::endl;
 }
 
 void PirataFantasma::surgir(){
-    std::cout << "[PIRATA FANTASMA]: Um espectro surge da nevoa do mar com uma espada! (Nivel de Dificuldade: Medio)" << std::endl;
+    std::cout << "| [SITUACAO] Um fantasma surge da nevoa com uma cimitarra!           |" << std::endl;
+    std::cout << "| [INIMIGO] Pirata Espectral                                         |" << std::endl;
+    std::cout << "| [PERIGO]  Nivel de Dificuldade: Medio **                           |" << std::endl;
 }
 
 void Leviata::surgir(){
-    std::cout << "[LEVIATA]: As aguas se abrem! Uma criatura colossal emerge das profundezas! (Nivel de Dificuldade: Alto)" << std::endl;
+    std::cout << "| [SITUACAO] As aguas se abrem e dela emerge uma criatura colossal!  |" << std::endl;
+    std::cout << "| [INIMIGO] Leviata Ancestral                                        |" << std::endl;
+    std::cout << "| [PERIGO]  Nivel de Dificuldade: Alto ***                           |" << std::endl;
 }
 
 void DemonioChamas::surgir(){
-    std::cout << "[DEMONIO DE CHAMAS]: Um ser feito de puro fogo e lava ruge no escuro! (Nivel de Dificuldade: Alto)" << std::endl;
+    std::cout << "| [SITUACAO] Rachaduras de lava se abrem sob os seus pes!            |" << std::endl;
+    std::cout << "| [INIMIGO] Demonio de Infinitas Chamas                              |" << std::endl;
+    std::cout << "| [PERIGO] Nivel de Dificuldade: Alto ***                            |" << std::endl;
 }
 
-//implementacao do Factory Method da Fabrica
 Monstro* GeradorMonstro::criarMonstroParaCenario(Cenario local, Dificuldade nivel){
     if (local == OCEANO){
         if (nivel == DIFICIL) return new Leviata();
         return new PirataFantasma();
     }
-    if (local == SUBTERRANEO){
+    if (local == SUBTERRANEO) {
         if (nivel == DIFICIL) return new DemonioChamas();
     }
-    return new SlimeFloresta(); //monstro padrao caso nao caia nos outros
+    return new SlimeFloresta();
 }
 
-//implementacao da rotina de spawn
 void GeradorMonstro::spawnInimigo(Cenario local, Dificuldade nivel){
-    std::cout << "Carregando mapa... Verificando progresso da campanha..." << std::endl;
+    std::cout << "\n.::         SISTEMA DO MESTRE: GERANDO ENCONTRO ALEATORIO          ::." << std::endl;
+    std::cout << "+--------------------------------------------------------------------+" << std::endl;
     Monstro* inimigo = criarMonstroParaCenario(local, nivel);
     inimigo->surgir();
-    delete inimigo; //deleta o monstro criado apos o uso
+    delete inimigo;
+    std::cout << "+--------------------------------------------------------------------+" << std::endl;
 }

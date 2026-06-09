@@ -1,18 +1,14 @@
 #include "Inventario.h"
 
-//implementacao basica do item padrao
-std::string ItemBloco::getNome() {return "Item Padrao";}
-int ItemBloco::getTamanhoEmBlocos() {return 1;}
+std::string ItemBloco::getNome(){return "Item Desconhecido";}
+int ItemBloco::getTamanhoEmBlocos(){return 1;}
 
-//implementacao da espada Comum(nativa)
-std::string EspadaComum::getNome() {return "Espada Curta";}
-int EspadaComum::getTamanhoEmBlocos() {return 2;}
+std::string EspadaComum::getNome(){return "Espada Curta";}
+int EspadaComum::getTamanhoEmBlocos(){return 2;}
 
-//implementacao da armadura externa(incompativel)
-std::string ArmaduraPesadaExterna::getNomeDaArmadura(){return "Armadura de Placas do Paladino";}
-double ArmaduraPesadaExterna::getPesoEmKg() {return 15.0;}
+std::string ArmaduraPesadaExterna::getNomeDaArmadura(){return "Armadura de Placas de Paladino";}
+double ArmaduraPesadaExterna::getPesoEmKg(){return 15.0;}
 
-//implementacao do ADAPTADOR
 AdaptadorItemKg::AdaptadorItemKg(ArmaduraPesadaExterna* armadura){
     this->armaduraExterna = armadura;
 }
@@ -23,12 +19,9 @@ std::string AdaptadorItemKg::getNome(){
 
 int AdaptadorItemKg::getTamanhoEmBlocos(){
     double kg = armaduraExterna->getPesoEmKg();
-    //traducao de Kg para blocos(cada 5kg ocupam 1 bloco)
-    int blocosConvertidos = static_cast<int>(kg / 5);
-    return blocosConvertidos;
+    return static_cast<int>(kg / 5);
 }
 
-//implementacao da logica do inventario
 Inventario::Inventario(int limiteDeBlocos){
     this->espacoMaximo = limiteDeBlocos;
     this->espacoOcupado = 0;
@@ -36,15 +29,26 @@ Inventario::Inventario(int limiteDeBlocos){
 
 void Inventario::tentarAdicionarItem(ItemBloco* item){
     int blocosDoItem = item->getTamanhoEmBlocos();
-    std::cout << "\nTentando adicionar: " << item->getNome() << " (" << blocosDoItem << " blocos)" << std::endl;
+    
+    std::cout << "\n[ACAO]: Armazenar -> \"" << item->getNome() << "\"" << std::endl;
+    std::cout << "+---------------------------------------------------------+" << std::endl;
+    std::cout << "| Tamanho do Objeto: " << blocosDoItem << " bloco(s)                             |" << std::endl;
 
     if (espacoOcupado + blocosDoItem <= espacoMaximo){
         espacoOcupado += blocosDoItem;
-        std::cout << "-> SUCESSO! Espaco atual do inventario: " << espacoOcupado << "/" << espacoMaximo << " blocos." << std::endl;
+        std::cout << "| Status:            [ OK: ITEM GUARDADO COM SUCESSO ]    |" << std::endl;
     }else{
-        int espacoNecessario = (espacoOcupado + blocosDoItem) - espacoMaximo;
-        std::cout << "-> NAO HA ESPACO! O inventario esta cheio." << std::endl;
-        std::cout << "-> [Sugestao do Jogo]: Para carregar este item, voce precisa descartar objetos que somem " 
-                  << espacoNecessario << " bloco(s)!" << std::endl;
+        int falta = (espacoOcupado + blocosDoItem) - espacoMaximo;
+        std::cout << "| Status:            [ ERRO: ESPACO INSUFICIENTE ]        |" << std::endl;
+        std::cout << "| Alerta do Sistema: Libere pelo menos " << falta << " bloco(s) de espaco. |" << std::endl;
     }
+    
+    //barra de carregamento simples
+    std::cout << "| Capacidade:        [";
+    for (int i = 1; i <= espacoMaximo; i++){
+        if (i <= espacoOcupado) std::cout << "X";
+        else std::cout << ".";
+    }
+    std::cout << "] " << espacoOcupado << "/" << espacoMaximo << " blocos         |" << std::endl;
+    std::cout << "+---------------------------------------------------------+" << std::endl;
 }
